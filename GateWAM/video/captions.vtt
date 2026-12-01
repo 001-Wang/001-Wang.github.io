@@ -1,0 +1,162 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:04.666
+Look Back, Look Ahead, Act Now: Bridging World Prediction and Robot Action.
+
+2
+00:00:05.550 --> 00:00:15.117
+We present GateWAM, a world-action model that guides robot manipulation with past observations, present perception, and confidence-gated future goals.
+
+3
+00:00:15.750 --> 00:00:20.181
+Vision-language-action policies map what the robot sees directly to actions.
+
+4
+00:00:20.031 --> 00:00:24.012
+They do not represent the future state those actions should achieve.
+
+5
+00:00:24.650 --> 00:00:27.308
+World-action models add future prediction.
+
+6
+00:00:27.158 --> 00:00:32.922
+But generating future video is expensive, and an inaccurate prediction can mislead the action.
+
+7
+00:00:33.583 --> 00:00:36.933
+Manipulation also admits multiple valid solutions.
+
+8
+00:00:36.783 --> 00:00:44.163
+Here, either black block is a correct first pick, so a single predicted future can be ambiguous, or simply wrong.
+
+9
+00:00:44.817 --> 00:00:47.149
+GateWAM unifies three views of time.
+
+10
+00:00:46.999 --> 00:00:56.425
+It looks back at past keyframes to remember progress, acts on the current observation, and looks ahead to compact goals for the end of the current stage.
+
+11
+00:00:56.275 --> 00:00:59.881
+A reliability gate decides how much to trust that future.
+
+12
+00:01:00.517 --> 00:01:11.926
+Multi-camera RGB-D observations are rendered into three orthographic views and encoded by a frozen PaliGemma backbone, together with a memory of past keyframes.
+
+13
+00:01:12.583 --> 00:01:15.383
+Predicting full future features is wasteful.
+
+14
+00:01:15.233 --> 00:01:20.742
+About five percent of the future tokens carry ninety percent of the effect on the action.
+
+15
+00:01:20.592 --> 00:01:23.933
+So we compress each future into compact latent codes.
+
+16
+00:01:24.583 --> 00:01:32.499
+The Multi-Future Prediction module then predicts four alternative hypotheses of the stage goal, covering different valid solutions.
+
+17
+00:01:33.150 --> 00:01:39.938
+Each hypothesis conditions the coarse policy through past-present-future attention, producing action heatmaps.
+
+18
+00:01:39.788 --> 00:01:43.439
+We keep the future whose heatmaps agree best across views.
+
+19
+00:01:44.083 --> 00:01:46.743
+But a predicted future can help, or hurt.
+
+20
+00:01:46.593 --> 00:01:49.068
+Here, it resolves which block to pick.
+
+21
+00:01:48.918 --> 00:01:52.434
+Here, it misdirects the robot to undo a finished stack.
+
+22
+00:01:53.083 --> 00:01:56.699
+GateNet therefore predicts whether the future is reliable.
+
+23
+00:01:56.549 --> 00:01:59.926
+If not, the policy falls back to its goal-free action.
+
+24
+00:02:00.583 --> 00:02:05.010
+The fine stage then refines the chosen proposal into the final action.
+
+25
+00:02:05.650 --> 00:02:18.522
+On 18 RLBench tasks, GateWAM reaches 94.67% average success, compared with 92.44% without the gate and 91.44% without future goals.
+
+26
+00:02:19.183 --> 00:02:25.904
+On the multi-solution Place Cups task, GateWAM achieves 88.0% success, well above prior methods.
+
+27
+00:02:26.550 --> 00:02:30.334
+Without a goal, action heatmaps spread over several candidates.
+
+28
+00:02:30.184 --> 00:02:34.544
+With gated future guidance, they concentrate on a single feasible target.
+
+29
+00:02:35.183 --> 00:02:37.675
+GateWAM also generalizes.
+
+30
+00:02:37.525 --> 00:02:46.199
+It achieves the highest average success on COLOSSEUM, at 66.2%, and on GemBench, at 52.68%.
+
+31
+00:02:46.850 --> 00:02:54.419
+Finally, we deploy GateWAM on a real Franka Research 3 robot, observed by three external RGB-D cameras.
+
+32
+00:02:55.083 --> 00:02:59.089
+In cup placement, the robot hangs one or two cups on a holder.
+
+33
+00:02:58.939 --> 00:03:02.198
+Any of the three identical cups is a valid choice.
+
+34
+00:03:04.083 --> 00:03:08.226
+In block stacking, it stacks one or two black blocks on the red block.
+
+35
+00:03:08.076 --> 00:03:10.052
+Either black block can go first.
+
+36
+00:03:13.083 --> 00:03:16.315
+And in cup stacking, the three cups are interchangeable.
+
+37
+00:03:20.583 --> 00:03:26.855
+Over 30 trials per task, future guidance improves success on every task.
+
+38
+00:03:26.705 --> 00:03:32.467
+GateWAM reaches 61.1% average success, versus 40.0% for BridgeVLA.
+
+39
+00:03:33.117 --> 00:03:41.673
+In summary, GateWAM combines compact multi-future prediction, past–present–future conditioning, and reliability-aware action selection.
+
+40
+00:03:41.523 --> 00:03:43.106
+Thank you for watching.
+
